@@ -1,0 +1,1524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff2d91">
+
+<title>SHAULA — The Pop Edition</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ff2d91;
+    --pink-light: #ff9bc9;
+    --purple: #9d65ff;
+    --purple-dark: #5424a8;
+    --black: #17131c;
+    --white: #fffaff;
+    --silver: #e7e4ed;
+    --muted: #aaa2b2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+::selection {
+    background: var(--pink);
+    color: white;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 0;
+    z-index: 100;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 24px;
+    color: var(--pink);
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 25px;
+    color: var(--pink);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 790px;
+    background: var(--pink);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "★";
+    position: absolute;
+    top: 80px;
+    right: 5%;
+    font-size: 250px;
+    color: rgba(255,255,255,.12);
+    transform: rotate(15deg);
+}
+
+.hero::after {
+    content: "POP!";
+    position: absolute;
+    bottom: -60px;
+    left: -30px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 220px;
+    color: rgba(255,255,255,.08);
+    transform: rotate(-8deg);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-block;
+    border: 1px solid white;
+    padding: 10px 17px;
+    border-radius: 3px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(85px, 13vw, 170px);
+    line-height: .78;
+    letter-spacing: -10px;
+    margin: 35px 0;
+    text-shadow: 7px 7px 0 rgba(80,25,100,.15);
+}
+
+.hero h1 span {
+    color: var(--black);
+    display: block;
+}
+
+.hero-description {
+    font-size: 13px;
+    line-height: 2;
+    max-width: 420px;
+    color: #fff0f8;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: var(--black);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: white;
+    color: var(--pink);
+    transform: translateY(-5px);
+}
+
+.hero-photo-area {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-photo-frame {
+    width: 350px;
+    height: 470px;
+    padding: 12px;
+    background: white;
+    transform: rotate(4deg);
+    box-shadow: 15px 15px 0 rgba(70,20,100,.18);
+    position: relative;
+}
+
+.hero-photo-frame img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-label {
+    position: absolute;
+    bottom: 25px;
+    left: -25px;
+    background: var(--black);
+    color: white;
+    padding: 13px 22px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 17px;
+    transform: rotate(-6deg);
+}
+
+.star-decoration {
+    position: absolute;
+    font-size: 55px;
+    color: white;
+}
+
+.star-decoration.one {
+    top: -25px;
+    right: 0;
+}
+
+.star-decoration.two {
+    bottom: 10px;
+    left: 0;
+}
+
+/* TICKER */
+
+.ticker {
+    background: var(--black);
+    color: white;
+    overflow: hidden;
+    padding: 17px 0;
+    white-space: nowrap;
+}
+
+.ticker-track {
+    display: inline-flex;
+    gap: 35px;
+    animation: ticker 22s linear infinite;
+}
+
+.ticker span {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.ticker .pink {
+    color: var(--pink);
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 110px 0;
+}
+
+.section-top {
+    margin-bottom: 50px;
+}
+
+.section-top .number {
+    color: var(--pink);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.section-top h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    letter-spacing: -4px;
+    line-height: .95;
+    margin-top: 15px;
+}
+
+.section-top h2 span {
+    color: var(--pink);
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--white);
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-side {
+    background: var(--purple);
+    color: white;
+    min-height: 420px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-side::after {
+    content: "S";
+    position: absolute;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 300px;
+    color: rgba(255,255,255,.12);
+    bottom: -100px;
+    right: -15px;
+}
+
+.about-side small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.about-side h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.about-side p {
+    font-size: 11px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.about-copy h3 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.about-copy p {
+    color: #817786;
+    font-size: 13px;
+    line-height: 2.1;
+    margin-bottom: 16px;
+}
+
+/* PROFILE DATA */
+
+.profile {
+    background: var(--silver);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.profile-item {
+    background: white;
+    padding: 25px;
+    border-top: 5px solid var(--pink);
+    transition: .3s;
+}
+
+.profile-item:hover {
+    transform: translateY(-7px);
+}
+
+.profile-item small {
+    color: var(--pink);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.profile-item h3 {
+    font-size: 15px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.profile-item p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* MUSIC PLAYER */
+
+.music {
+    background: var(--black);
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+.music::before {
+    content: "♫";
+    position: absolute;
+    font-size: 350px;
+    color: rgba(255,45,145,.08);
+    right: -30px;
+    top: -100px;
+}
+
+.music-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.music .section-top h2 {
+    color: white;
+}
+
+.music .section-top .number {
+    color: var(--pink);
+}
+
+.music-description {
+    color: #c5bbc9;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.player {
+    background: #29232f;
+    padding: 25px;
+    border: 1px solid #51465a;
+    box-shadow: 12px 12px 0 var(--pink);
+}
+
+.player-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.player-top small {
+    color: var(--pink-light);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.player-status {
+    font-size: 9px;
+    background: var(--pink);
+    color: white;
+    padding: 6px 9px;
+}
+
+.album-art {
+    height: 190px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+    position: relative;
+}
+
+.album-art::after {
+    content: "SHAULA FM";
+    position: absolute;
+    bottom: 13px;
+    right: 15px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.track-info {
+    margin: 25px 0;
+}
+
+.track-info h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 20px;
+}
+
+.track-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.player-bar {
+    height: 4px;
+    background: #534b58;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.player-bar span {
+    display: block;
+    height: 100%;
+    width: 60%;
+    background: var(--pink);
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font-size: 20px;
+    color: white;
+}
+
+.play-button {
+    background: var(--pink);
+    border: none;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* HOBBIES */
+
+.hobbies {
+    background: var(--white);
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.hobby-card {
+    min-height: 280px;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-8px);
+}
+
+.hobby-card.music-card {
+    background: #ffe0ed;
+}
+
+.hobby-card.swim-card {
+    background: #d9edff;
+}
+
+.hobby-card.badminton-card {
+    background: #e8dfff;
+    grid-column: span 2;
+    min-height: 220px;
+}
+
+.hobby-number {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #806f85;
+}
+
+.hobby-icon {
+    position: absolute;
+    right: 30px;
+    bottom: 20px;
+    font-size: 95px;
+    opacity: .9;
+}
+
+.hobby-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 35px;
+    margin-top: 45px;
+    letter-spacing: -1px;
+}
+
+.hobby-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 280px;
+    margin-top: 12px;
+    color: #746b79;
+}
+
+/* PERSONALITY */
+
+.personality {
+    background: var(--pink);
+    color: white;
+}
+
+.personality-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.personality-big {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(50px, 8vw, 95px);
+    line-height: .9;
+    letter-spacing: -5px;
+}
+
+.personality-big span {
+    color: var(--black);
+}
+
+.personality-copy {
+    background: white;
+    color: var(--black);
+    padding: 40px;
+}
+
+.personality-copy h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.personality-copy p {
+    color: #847986;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* FUTURE */
+
+.future {
+    background: var(--silver);
+}
+
+.future-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.future-box {
+    background: var(--purple);
+    min-height: 360px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+}
+
+.future-box span {
+    font-size: 95px;
+}
+
+.future-box h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.future-copy h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+.future-copy h3 span {
+    color: var(--pink);
+}
+
+.future-copy p {
+    color: #817786;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+/* AWARDS */
+
+.awards {
+    background: var(--white);
+}
+
+.awards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.award-card {
+    background: var(--silver);
+    padding: 12px;
+    position: relative;
+}
+
+.award-card:nth-child(2) {
+    margin-top: 55px;
+}
+
+.award-card img {
+    height: 370px;
+    object-fit: cover;
+}
+
+.award-info {
+    background: var(--black);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.award-info h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 16px;
+}
+
+.award-info span {
+    color: var(--pink);
+    font-size: 22px;
+}
+
+/* CLOSING */
+
+.closing {
+    background: var(--purple-dark);
+    color: white;
+    text-align: center;
+    padding: 130px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.closing::before {
+    content: "★";
+    position: absolute;
+    font-size: 300px;
+    left: -50px;
+    top: -100px;
+    color: rgba(255,255,255,.06);
+}
+
+.closing small {
+    color: var(--pink-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.closing h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(45px, 9vw, 105px);
+    line-height: .95;
+    letter-spacing: -5px;
+    margin: 30px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.closing h2 span {
+    color: var(--pink-light);
+}
+
+.closing p {
+    max-width: 550px;
+    margin: auto;
+    font-size: 13px;
+    line-height: 2;
+    color: #e4d9f5;
+}
+
+.closing .signature {
+    margin-top: 35px;
+    font-family: 'Archivo Black', sans-serif;
+    color: var(--pink-light);
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--black);
+    color: white;
+    padding: 25px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-inner p,
+.footer-inner a {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #c7bdca;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 7%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-content,
+    .about-layout,
+    .music-layout,
+    .personality-layout,
+    .future-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo-area {
+        margin-top: 30px;
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .personality-big {
+        font-size: 70px;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 90px;
+        letter-spacing: -6px;
+    }
+
+    .hero-photo-frame {
+        width: 275px;
+        height: 370px;
+    }
+
+    .section-top h2 {
+        letter-spacing: -2px;
+    }
+
+    .profile-grid,
+    .hobbies-grid,
+    .awards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-card.badminton-card {
+        grid-column: span 1;
+    }
+
+    .hobby-card h3 {
+        font-size: 30px;
+    }
+
+    .award-card:nth-child(2) {
+        margin-top: 5px;
+    }
+
+    .award-card img {
+        height: 300px;
+    }
+
+    .personality-copy {
+        padding: 27px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">SHAULA<span>®</span></a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#profile">Profile</a>
+            <a href="#music">Music</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#future">Future</a>
+            <a href="#awards">Awards</a>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+            ☰
+        </button>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-tag">THE PERSONAL EDITION • 2026</span>
+
+            <h1>
+                HEY,<br>
+                <span>SHAULA.</span>
+            </h1>
+
+            <p class="hero-description">
+                Gabrielani Shaula Bawuna.
+                A little bit of music, a little bit of adventure,
+                and a whole lot of dreams. Welcome to my world.
+            </p>
+
+            <a href="#about" class="hero-button">
+                EXPLORE MY WORLD ↗
+            </a>
+
+        </div>
+
+        <div class="hero-photo-area">
+
+            <div class="star-decoration one">✦</div>
+            <div class="star-decoration two">✧</div>
+
+            <div class="hero-photo-frame">
+                <img src="profile.jpg" alt="Gabrielani Shaula Bawuna">
+                <div class="photo-label">IT'S SHAULA!</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- TICKER -->
+
+<div class="ticker">
+    <div class="ticker-track">
+        <span>WELCOME TO MY WORLD</span>
+        <span class="pink">✦</span>
+        <span>BE YOUR OWN STAR</span>
+        <span class="pink">✦</span>
+        <span>MAKE EVERY MOMENT COUNT</span>
+        <span class="pink">✦</span>
+        <span>WELCOME TO MY WORLD</span>
+        <span class="pink">✦</span>
+        <span>BE YOUR OWN STAR</span>
+        <span class="pink">✦</span>
+        <span>MAKE EVERY MOMENT COUNT</span>
+        <span class="pink">✦</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <div class="section-top">
+            <div class="number">01 / INTRODUCTION</div>
+            <h2>WHO IS <span>SHAULA?</span></h2>
+        </div>
+
+        <div class="about-layout">
+
+            <div class="about-side">
+                <small>GET TO KNOW ME</small>
+                <h3>
+                    A GIRL<br>
+                    WITH<br>
+                    BIG DREAMS.
+                </h3>
+                <p>
+                    Learning new things, meeting new people,
+                    and enjoying every little experience.
+                </p>
+            </div>
+
+            <div class="about-copy">
+
+                <h3>Hi! My name is Gabrielani Shaula Bawuna.</h3>
+
+                <p>
+                    But you can call me Shaula. I was born on
+                    September 21, 2010, and I live in Manado
+                    with my family.
+                </p>
+
+                <p>
+                    I am currently a Grade 11 B-2 student at
+                    Manado Independent School. At school,
+                    I enjoy activities that allow me to try
+                    things myself and learn from experience.
+                    I find it more fun when I can actually
+                    take part in something rather than just
+                    learn about it.
+                </p>
+
+                <p>
+                    I would describe myself as someone who
+                    enjoys spending time with others and
+                    trying new things. I like meeting different
+                    people and making new experiences.
+                </p>
+
+                <p>
+                    Of course, I still have things to improve,
+                    and I want to become better at focusing
+                    on what I am doing and being more consistent.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="profile" id="profile">
+
+    <div class="container">
+
+        <div class="section-top">
+            <div class="number">02 / QUICK FACTS</div>
+            <h2>THE <span>PROFILE.</span></h2>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <small>FULL NAME</small>
+                <h3>Gabrielani Shaula Bawuna</h3>
+                <p>That's me!</p>
+            </div>
+
+            <div class="profile-item">
+                <small>NICKNAME</small>
+                <h3>Shaula</h3>
+                <p>Call me Shaula.</p>
+            </div>
+
+            <div class="profile-item">
+                <small>BIRTHDAY</small>
+                <h3>September 21, 2010</h3>
+                <p>My special day.</p>
+            </div>
+
+            <div class="profile-item">
+                <small>HOMETOWN</small>
+                <h3>Manado</h3>
+                <p>Living with my family.</p>
+            </div>
+
+            <div class="profile-item">
+                <small>SCHOOL</small>
+                <h3>Manado Independent School</h3>
+                <p>My learning place.</p>
+            </div>
+
+            <div class="profile-item">
+                <small>CLASS</small>
+                <h3>Grade 11 B-2</h3>
+                <p>Student life.</p>
+            </div>
+
+            <div class="profile-item">
+                <small>PERSONALITY</small>
+                <h3>Social & Curious</h3>
+                <p>Always open to new experiences.</p>
+            </div>
+
+            <div class="profile-item">
+                <small>MY MOTTO</small>
+                <h3>Keep Growing</h3>
+                <p>One step at a time.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section class="music" id="music">
+
+    <div class="container music-layout">
+
+        <div>
+
+            <div class="section-top">
+                <div class="number">03 / MY EVERYDAY SOUNDTRACK</div>
+                <h2>PRESS PLAY.<br>FEEL THE <span>VIBE.</span></h2>
+            </div>
+
+            <p class="music-description">
+                Music is something I enjoy almost anytime,
+                especially when I want to relax.
+                It makes ordinary moments feel a little more special.
+                Whether I am studying, resting, or just enjoying
+                my free time, music is always a nice companion.
+            </p>
+
+        </div>
+
+        <div class="player">
+
+            <div class="player-top">
+                <small>SHAULA FM • PERSONAL PLAYER</small>
+                <span class="player-status">MY VIBE</span>
+            </div>
+
+            <div class="album-art">
+                🎧
+            </div>
+
+            <div class="track-info">
+                <h3>MY DAILY SOUNDTRACK</h3>
+                <p>A little music, a little happiness.</p>
+            </div>
+
+            <div class="player-bar">
+                <span></span>
+            </div>
+
+            <div class="player-controls">
+                <span>‹</span>
+                <button class="play-button" onclick="showMusicMessage()">▶</button>
+                <span>›</span>
+            </div>
+
+            <p id="musicMessage" style="text-align:center;font-size:10px;color:#c5bbc9;margin-top:18px;">
+                Music makes every moment better ♡
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOBBIES -->
+
+<section class="hobbies" id="hobbies">
+
+    <div class="container">
+
+        <div class="section-top">
+            <div class="number">04 / FREE TIME</div>
+            <h2>MY <span>HOBBIES.</span></h2>
+        </div>
+
+        <div class="hobbies-grid">
+
+            <div class="hobby-card music-card">
+                <div class="hobby-number">01 — MUSIC</div>
+                <h3>LISTENING<br>TO MUSIC.</h3>
+                <p>
+                    My favorite way to relax and enjoy
+                    my own little moments.
+                </p>
+                <div class="hobby-icon">🎧</div>
+            </div>
+
+            <div class="hobby-card swim-card">
+                <div class="hobby-number">02 — SWIMMING</div>
+                <h3>JUST KEEP<br>SWIMMING.</h3>
+                <p>
+                    A fun activity that lets me enjoy
+                    my free time in the water.
+                </p>
+                <div class="hobby-icon">🏊‍♀️</div>
+            </div>
+
+            <div class="hobby-card badminton-card">
+                <div class="hobby-number">03 — BADMINTON</div>
+                <h3>GAME ON!</h3>
+                <p>
+                    I enjoy badminton because it is fun
+                    and gives me another way to spend
+                    quality time doing something I like.
+                </p>
+                <div class="hobby-icon">🏸</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PERSONALITY -->
+
+<section class="personality">
+
+    <div class="container personality-layout">
+
+        <div class="personality-big">
+            STILL<br>
+            LEARNING.<br>
+            <span>ALWAYS</span><br>
+            GROWING.
+        </div>
+
+        <div class="personality-copy">
+
+            <h3>MY PERSONALITY.</h3>
+
+            <p>
+                I enjoy spending time with others,
+                meeting different people, and trying
+                new things. I believe experiences help
+                me understand more about myself and
+                the world around me.
+            </p>
+
+            <p style="margin-top:15px;">
+                I also know that I still have things
+                to improve. I want to become better
+                at focusing on what I am doing and
+                being more consistent.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section class="future" id="future">
+
+    <div class="container">
+
+        <div class="section-top">
+            <div class="number">05 / LOOKING AHEAD</div>
+            <h2>THE NEXT <span>CHAPTER.</span></h2>
+        </div>
+
+        <div class="future-layout">
+
+            <div class="future-box">
+                <span>🌟</span>
+                <h3>DREAM BIG.</h3>
+            </div>
+
+            <div class="future-copy">
+
+                <h3>
+                    MAKING MY<br>
+                    FAMILY <span>PROUD.</span>
+                </h3>
+
+                <p>
+                    In the future, I hope to become someone
+                    who can make my family proud and achieve
+                    the things I have always wanted.
+                </p>
+
+                <p>
+                    I know I still have a lot to learn
+                    and experience, but I want to keep growing,
+                    become more independent, and make the
+                    most of every opportunity that comes my way.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AWARDS -->
+
+<section class="awards" id="awards">
+
+    <div class="container">
+
+        <div class="section-top">
+            <div class="number">06 / SPECIAL MOMENTS</div>
+            <h2>THE <span>ACHIEVEMENTS.</span></h2>
+        </div>
+
+        <div class="awards-grid">
+
+            <div class="award-card">
+
+                <img
+                    src="award1.jpg"
+                    alt="Shaula's first award"
+                    loading="lazy"
+                >
+
+                <div class="award-info">
+                    <h3>AWARD NO. 01</h3>
+                    <span>✦</span>
+                </div>
+
+            </div>
+
+            <div class="award-card">
+
+                <img
+                    src="award2.jpg"
+                    alt="Shaula's second award"
+                    loading="lazy"
+                >
+
+                <div class="award-info">
+                    <h3>AWARD NO. 02</h3>
+                    <span>✦</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing">
+
+    <div class="container">
+
+        <small>THE END OF THIS EDITION</small>
+
+        <h2>
+            THIS IS<br>
+            MY STORY.<br>
+            <span>MORE TO COME.</span>
+        </h2>
+
+        <p>
+            I still have a lot to learn, places to explore,
+            people to meet, and dreams to achieve.
+            I want to keep growing, becoming more independent,
+            and making the most of every opportunity.
+        </p>
+
+        <div class="signature">
+            GABRIELANI SHAULA BAWUNA
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <p>© 2026 SHAULA • PERSONAL PORTFOLIO</p>
+
+        <p>MADE WITH CREATIVITY ✦</p>
+
+        <a href="#home">BACK TO TOP ↑</a>
+
+    </div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+    });
+});
+
+function showMusicMessage() {
+    const message = document.getElementById("musicMessage");
+
+    message.textContent =
+        "Music makes every moment better ♡";
+}
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(
+    ".section-top, .about-layout, .profile-item, .player, .hobby-card, .personality-layout, .future-layout, .award-card"
+).forEach(element => {
+    element.classList.add("reveal");
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
